@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>동네일보 뉴스룸</title>
+<style>
+:root {
+  font: 14px/1.55 "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color:#202b29; background:#eef2ef;
+  --ink:#163c32; --muted:#52635e; --line:#dbe4de; --paper:#fff;
+}
+* {box-sizing:border-box}
+body {margin:0}
+a {color:#215747;text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus-visible, button:focus-visible, summary:focus-visible {outline:2px solid #267b62;outline-offset:3px}
+header {background:#143b31;color:#fff;border-bottom:3px solid #79a98e}
+.masthead,.navigation,.categories,main {max-width:1120px;margin:auto;padding-inline:22px}
+.masthead {min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+h1 {margin:0;font-size:24px;line-height:1.2;letter-spacing:-.07em}
+h1 span {color:#c7ded2;font-size:13px;letter-spacing:0;margin-left:7px;font-weight:500}
+.schedule {display:flex;gap:4px 20px;flex-wrap:wrap;font-size:12px;color:#d0e4da}
+.schedule strong {color:#fff;font-weight:650;margin-left:3px;font-variant-numeric:tabular-nums}
+.navigation {display:flex;gap:19px;padding-block:8px;font-size:13px;border-top:1px solid #ffffff26}
+.navigation a {color:#e2eee7;text-decoration:none}
+.navigation a:hover {text-decoration:underline}
+.masthead h1 a {color:inherit;text-decoration:none}
+.categories {display:flex;align-items:center;gap:8px;padding-block:6px;border-top:1px solid #ffffff26}
+.category-links {display:flex;gap:5px;flex-wrap:wrap;min-width:0}
+.category-links a,.menu-toggle {padding:5px 12px;border-radius:5px;color:#fff;text-decoration:none;font-weight:650}
+.category-links a:hover {background:#ffffff20}
+.category-links a[aria-current="page"] {background:#d5ebdd;color:#143b31}
+.menu-toggle {display:none;border:1px solid #a3c1b3;background:transparent;font:inherit;cursor:pointer}
+.empty-list {padding:8px 0}
+@media(max-width:600px) {
+  .categories {flex-wrap:wrap}
+  .menu-toggle {display:block}
+  .category-links {width:100%}
+  .menu-toggle[aria-expanded="false"] + .category-links {display:none}
+}
+main {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start;padding-block:16px 24px}
+.editorial,#watch-results {display:grid;gap:12px;min-width:0}
+main section {background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+h2 {margin:0;padding:8px 12px;background:#f7faf8;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+h3 {margin:0;font-size:13px}
+h4 {margin:13px 0 4px;font-size:14px;color:var(--ink)}
+p {margin:5px 0;color:var(--muted)}
+small,time {font-size:11px;color:var(--muted)}
+time {display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+ul,ol {padding-left:17px;margin:5px 0}
+li {margin:3px 0}
+#draft-list,#planning-list {padding:0 11px}
+.draft-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;border-bottom:1px solid var(--line)}
+.draft-row:last-child,#planning-list details:last-child {border-bottom:0}
+details {padding:7px 0;min-width:0}
+#planning-list details {border-bottom:1px solid var(--line)}
+summary {cursor:pointer;font-weight:650;padding:2px 0;overflow-wrap:anywhere}
+summary::marker {color:#43816a;font-size:11px}
+summary:hover {color:#215747}
+details[open] summary {color:var(--ink);margin-bottom:7px}
+.draft-body {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.72;font-size:14px;color:#202b29}
+.draft-actions {padding-block:7px;font-size:11px}
+.plan-form button {padding:4px 7px;color:#215747;background:#eaf4ee;border:1px solid #ccdfd3;border-radius:4px;font:inherit;cursor:pointer}
+.plan-form button:hover {background:#dceee3}
+.plan-form button:disabled {opacity:.6}
+figure {margin:10px 0}
+figure img {width:min(100%,480px);display:block}
+figcaption {font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid article {padding:7px 8px;border-bottom:1px solid var(--line);min-width:0}
+.grid article:nth-child(odd) {border-right:1px solid var(--line)}
+.grid h3 {display:flex;align-items:baseline;justify-content:space-between;gap:3px;flex-wrap:wrap}
+.grid h3 small {color:#245a44;white-space:nowrap}
+.grid article:has(.error) h3 small,.error {color:#952f20}
+.grid p,.grid li {font-size:11px;overflow-wrap:anywhere}
+.grid ul {list-style:none;padding:0}
+.grid a {font-weight:600}
+.watch-footer {padding:6px 9px;font-size:12px}
+.watch-footer h3 {font-size:12px}
+.watch-footer p {margin:2px 0}
+.watch-link {margin:0;font-size:12px}
+@media(max-width:790px) {
+  main {grid-template-columns:minmax(0,1fr);gap:12px}
+  .masthead,.navigation,.categories,main {padding-inline:12px}
+}
+@media(max-width:430px) {
+  h1 {font-size:21px}
+  .masthead {display:block;min-height:0}
+  .schedule {margin-top:7px;gap:2px 10px}
+  .draft-row {gap:4px}
+  summary {font-size:13px}
+  .plan-form button {max-width:76px;padding:3px 5px}
+}
+</style><style>main { grid-template-columns: minmax(0, 1fr); max-width: 900px; } .draft-row { display:block; }</style></head><body><header>
+<div class="masthead"><h1><a href="index.html">동네일보 <span>뉴스룸</span></a></h1>
+</div>
+<nav class="categories" aria-label="기사 분류">
+<button type="button" class="menu-toggle" aria-expanded="false" aria-controls="category-links">☰ 기사 분류</button>
+<div class="category-links" id="category-links"><a href="politics.html" aria-current="page">정치</a><a href="economy.html">경제</a><a href="society.html">사회</a><a href="culture.html">문화</a></div></nav>
+<nav class="navigation" aria-label="뉴스룸 메뉴"><a href="#drafts">기사</a><a href="#planning">기획기사</a></nav>
+</header>
+<main><div class="editorial"><section id="drafts"><h2>정치 기사</h2><div id="draft-list"><p class="empty-list">아직 등록된 기사가 없습니다</p></div></section>
+<section id="planning"><h2>기획기사</h2><div id="planning-list"><details id="plan-41a9b8951d4cd26ffcb3eb8933a37390a1b56b0d66bf2178eb4992f9b769a87b"><summary>7단 따릉이 300대, 언덕길에 놓인다…출근길에 빌릴 수 있을까</summary><p class="draft-body">서울시가 12월 15일부터 언덕길이 많은 지역을 중심으로 7단 기어 따릉이 300대를 시범 배치한다. 16개 자치구의 대여소 30곳이 대상이다. 지하철역에서 언덕 위 집이나 일터로 이동할 때 페달을 밟기 쉬워질 수 있지만, 출퇴근 시간에 새 자전거를 얼마나 안정적으로 빌릴 수 있는지는 시범 운영에서 확인해야 한다.</p><h4>어디서 타고, 어떻게 구별하나</h4><div class="draft-body">잠실역 인근 롯데월드타워, 서울대입구역 4번 출구, 창신역 1번 출구 앞 등이 우선 배치 대상이다. 서울시는 대여소마다 10대 안팎을 놓을 계획이다. 현장에서는 손잡이와 바구니에 붙은 안내표지로 7단 자전거를 구별할 수 있다. 시가 공개한 대여소 목록에서 배치 지점은 찾을 수 있지만, 앱에서 7단 자전거의 실시간 재고를 따로 볼 수 있는지는 자료에서 확인되지 않았다.</div><ul><li><a href="https://www.seoul.go.kr/news/news_report.do?bbsNo=158&amp;nttNo=472081">https://www.seoul.go.kr/news/news_report.do?bbsNo=158&amp;nttNo=472081</a></li><li><a href="https://mediahub.seoul.go.kr/archives/2020355">https://mediahub.seoul.go.kr/archives/2020355</a></li></ul><h4>우선 배치는 경사와 이용 수요를 고려</h4><div class="draft-body">서울시는 지하철역 등에서 주거지로 가는 길에 경사가 있는 곳을 살폈다. 자치구의 수요와 주변 지형, 따릉이 이용 건수도 함께 고려했다. 서울시가 공개한 목록을 세면 종로구와 용산구에 각각 네 곳, 중구와 성북구에 각각 두 곳이 있다. 아래 그래프는 우선 배치 대여소 수를 보여 준다. 대여소별 실제 재고나 주민 전체의 이용 편의를 나타내는 값은 아니다.</div><ul><li><a href="https://www.seoul.go.kr/news/news_report.do?bbsNo=158&amp;nttNo=472081">https://www.seoul.go.kr/news/news_report.do?bbsNo=158&amp;nttNo=472081</a></li><li><a href="https://mediahub.seoul.go.kr/archives/2020355">https://mediahub.seoul.go.kr/archives/2020355</a></li></ul><h4>8단 확대 전에 확인할 운영 과제</h4><div class="draft-body">서울시는 외장형 7단 자전거의 시범 운영 뒤 2027년부터 내장형 8단 자전거를 도입하고 배치 지역을 순차적으로 늘릴 계획이다. 시가 밝힌 것은 도입 계획이며, 실제 이용 효과는 아직 확인되지 않았다. 언덕 위와 아래 대여소의 재고 차이, 출퇴근 시간의 대여 가능 여부, 기어 고장과 정비에 드는 시간까지 확인해야 확대 효과를 판단할 수 있다.</div><ul><li><a href="https://www.seoul.go.kr/news/news_report.do?bbsNo=158&amp;nttNo=472081">https://www.seoul.go.kr/news/news_report.do?bbsNo=158&amp;nttNo=472081</a></li><li><a href="https://mediahub.seoul.go.kr/archives/2020355">https://mediahub.seoul.go.kr/archives/2020355</a></li></ul><figure><img src="images/41a9b8951d4cd26ffcb3eb8933a37390a1b56b0d66bf2178eb4992f9b769a87b.svg" alt="일부 자치구의 7단 따릉이 우선 배치 대여소 · 2026년 12월 15일 시범 배치 계획 · 개소"><figcaption>일부 자치구의 7단 따릉이 우선 배치 대여소 · 2026년 12월 15일 시범 배치 계획 · 개소 <ul><li><a href="https://mediahub.seoul.go.kr/archives/2020355">https://mediahub.seoul.go.kr/archives/2020355</a></li></ul></figcaption></figure></details><details id="plan-e642d1fa4b1c7435da7fe345948c1650fb1beb6ed8be1337a4ef9ccaeb087723"><summary>서울, 지하철역 앞 제설·한파쉼터 확대…연말 행사장 통제는 어디까지</summary><p class="draft-body">서울시가 지하철역 주변에 제설전담팀을 새로 배치하고, 한파에 노출되는 배달기사 등 이동노동자를 위한 쉼터를 늘린다. 14일 안전관리위원회는 폭설·한파, 연말 인파, 겨울철 화재 대응을 점검하고 2027년 서울시 안전관리계획안을 심의했다. 시민과 상인에게 당장 필요한 정보는 눈이 올 때 어느 길이 먼저 치워지는지, 새해맞이 행사 날 어느 도로가 언제 막히는지다. 제설 현황과 쉼터를 찾는 공식 창구는 있지만, 행사장별 세부 통제 구간과 시간은 14일 확인한 공개 자료에서 파악하기 어려웠다.</p><h4>광화문은 안전요원 배치, 보신각·DDP는 세부 통제 확인 필요</h4><div class="draft-body">서울시는 12월 31일 광화문광장, 보신각, 동대문디자인플라자(DDP)에서 새해맞이 행사를 연다. 광화문에서는 관람 구역과 횡단보도 등 인파가 몰리는 곳에 안전요원을 배치하고 소방·응급차량 진입로를 확보할 계획이다. 시 문화본부는 행사 당일 교통 통제가 시행될 수 있다며 서울시 교통정보시스템(TOPIS)을 안내했다. 보신각은 타종 일정이 공개됐고, DDP는 주변 교통 혼잡을 예상해 대중교통 이용을 안내했다.
+
+14일까지 확인한 자료에서는 장소별 도로 통제 구간과 시간, 종각역 무정차 여부, 행사 종료 뒤 귀가 동선을 확인하지 못했다. 성탄절 전후 명동·홍대 등 상권의 올해 세부 통제 계획도 확인되지 않았다. 통제 시간과 우회로가 나와야 시민은 귀가 경로를, 인근 상점과 배송업체는 납품·픽업 시간과 직원 퇴근 동선을 조정할 수 있다.</div><ul><li><a href="https://news.seoul.go.kr/culture/archives/535691">https://news.seoul.go.kr/culture/archives/535691</a></li><li><a href="https://www.newspim.com/news/view/20261203000290">https://www.newspim.com/news/view/20261203000290</a></li><li><a href="https://news.seoul.go.kr/culture/archives/535603">https://news.seoul.go.kr/culture/archives/535603</a></li><li><a href="https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=452">https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=452</a></li><li><a href="https://topis.seoul.go.kr/">https://topis.seoul.go.kr/</a></li></ul><h4>쉼터는 서울안전누리에서, 문 여는 시간은 시설별로</h4><div class="draft-body">서울안전누리 한파 화면에서 ‘재난안전시설’의 ‘한파쉼터’를 선택하면 지도에서 위치를 찾을 수 있다. 운영시간은 자치구의 시설별 안내에서 확인할 수 있다. 강남구는 평일 기준으로 동 주민센터와 구청사의 운영시간을 다르게 운영한다. 한파특보가 발령되면 동 주민센터 운영을 저녁까지 연장하고 구청 본관에 24시간 응급대피소를 추가로 연다.
+
+서울시는 광화문광장과 홍제폭포 등에 난방이 되는 이동식 쉼터 ‘온기소’를 설치할 예정이다. 배달기사 등 이동노동자에게는 음식점 밀집지역의 무인 컨테이너형 쉼터와 협력 편의점의 취식공간을 활용할 계획이다. 시 발표와 언론 보도에서 사업 계획을 대조했다. 시설별 실제 개장 여부와 심야 이용 가능 여부는 확인 범위에 포함되지 않았다.</div><ul><li><a href="https://safecity.seoul.go.kr/news/dist/cold/newsDistColdList.page">https://safecity.seoul.go.kr/news/dist/cold/newsDistColdList.page</a></li><li><a href="https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm">https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm</a></li><li><a href="https://www.gangnam.go.kr/contents/cold_wave_shelter/1/view.do?mid=ID06_04162503">https://www.gangnam.go.kr/contents/cold_wave_shelter/1/view.do?mid=ID06_04162503</a></li><li><a href="https://scpm.seoul.go.kr/seoul-policy/evt0323">https://scpm.seoul.go.kr/seoul-policy/evt0323</a></li><li><a href="https://www2.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01439926645643752">https://www2.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01439926645643752</a></li></ul><h4>제설제 한 차례 살포 목표는 60분 이내</h4><div class="draft-body">서울시는 제설제 한 차례 살포에 걸리는 시간을 기존 90~120분에서 60분 이내로 줄일 계획이다. 지하철역 주변 312곳에는 제설전담팀을 새로 배치한다. 60분은 시가 제시한 살포 목표다. 실제 강설 때 작업이 얼마나 빨라졌는지, 역 앞 보도에서 골목과 상점 출입구까지 작업이 얼마나 이어졌는지는 공개 자료에서 확인하지 못했다.
+
+차량으로 이동하거나 배송하는 시민은 서울안전누리의 ‘실시간제설정보’에서 제설상황판을 열 수 있다. 상황판은 주요 간선도로의 제설 작업을 시범적으로 보여준다. 버스·지하철 운행 변경은 TOPIS와 120다산콜재단에서 안내한다. 서울시 계획에 따르면 제설 2단계가 발령되면 출퇴근 집중배차 시간을 30분, 3단계에서는 60분 연장한다.</div><ul><li><a href="https://www.seoul.go.kr/news/news_report.do?nttNo=469828&amp;srchCtgry=474">https://www.seoul.go.kr/news/news_report.do?nttNo=469828&amp;srchCtgry=474</a></li><li><a href="https://scpm.seoul.go.kr/seoul-policy/evt0323">https://scpm.seoul.go.kr/seoul-policy/evt0323</a></li><li><a href="https://www.yna.co.kr/view/AKR20261108012200004">https://www.yna.co.kr/view/AKR20261108012200004</a></li><li><a href="https://www2.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01439926645643752">https://www2.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01439926645643752</a></li><li><a href="https://doro.eseoul.go.kr/">https://doro.eseoul.go.kr/</a></li><li><a href="https://topis.seoul.go.kr/">https://topis.seoul.go.kr/</a></li></ul><h4>공연장·공사장 겨울 점검, 현장 조치 결과는 확인 과제</h4><div class="draft-body">서울시의 겨울철 종합대책은 2026년 11월 15일부터 2027년 3월 15일까지 한파·제설·안전·생활 4개 분야 14개 과제로 시행된다. 이 가운데 화재 취약시설의 소방설비와 공연장·공사장 등의 안전 상태를 점검하는 내용이 사업장 운영과 직접 맞닿아 있다. 강남구는 대형 공사장에서 현장대리인과 감리자가 지반 침하, 흙막이, 감전 예방조치 등을 합동으로 점검한다고 안내했다. 현장 점검에서 발견한 위험을 언제까지 해소했는지 보여주는 실적은 이번에 확인한 자료에서 파악하지 못했다.
+
+초안에 제시된 12월 14일 서울시 보도자료는 해당 주소에서 열리지 않았다. 회의 개최와 계획안 심의는 시사매거진 보도 본문과 다른 매체의 검색 결과를 대조했다. 여러 보도가 서울시 설명에 근거한 만큼 회의록과 계획안의 세부 내용은 확인하지 못했다. 종합대책의 기간과 주요 수치는 별도로 공개된 서울시 자료와 언론 보도를 대조했다.</div><ul><li><a href="https://www.sisamagazine.co.kr/article/1000000001589">https://www.sisamagazine.co.kr/article/1000000001589</a></li><li><a href="https://www.seoul.go.kr/news/news_report.do?nttNo=469828&amp;srchCtgry=474">https://www.seoul.go.kr/news/news_report.do?nttNo=469828&amp;srchCtgry=474</a></li><li><a href="https://www.yna.co.kr/view/AKR20261108012200004">https://www.yna.co.kr/view/AKR20261108012200004</a></li><li><a href="https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm">https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm</a></li></ul><figure><img src="images/e642d1fa4b1c7435da7fe345948c1650fb1beb6ed8be1337a4ef9ccaeb087723.svg" alt="강남구 한파쉼터 유형별 평일 운영시간 · 2026~2027년 겨울철 평시 평일 · 시간/일"><figcaption>강남구 한파쉼터 유형별 평일 운영시간 · 2026~2027년 겨울철 평시 평일 · 시간/일 <ul><li><a href="https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm">https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm</a></li></ul></figcaption></figure></details></div></section></div>
+</main>
+<script>const toggle = document.querySelector(".menu-toggle"); toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") === "false")));</script></body></html>
