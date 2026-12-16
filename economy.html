@@ -89,7 +89,12 @@ figcaption {font-size:12px;color:var(--muted);overflow-wrap:anywhere}
   summary {font-size:13px}
   .plan-form button {max-width:76px;padding:3px 5px}
 }
-</style><style>main { grid-template-columns: minmax(0, 1fr); max-width: 900px; } .draft-row { display:block; }</style></head><body><header>
+</style><style>main { grid-template-columns: minmax(0, 1fr); max-width: 900px; } .draft-row { display:block; }</style><link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./images/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="동네일보">
+<meta name="theme-color" content="#143b31">
+</head><body><header>
 <div class="masthead"><h1><a href="index.html">동네일보 <span>뉴스룸</span></a></h1>
 </div>
 <nav class="categories" aria-label="기사 분류">
@@ -132,4 +137,8 @@ figcaption {font-size:12px;color:var(--muted);overflow-wrap:anywhere}
 
 초안에 제시된 12월 14일 서울시 보도자료는 해당 주소에서 열리지 않았다. 회의 개최와 계획안 심의는 시사매거진 보도 본문과 다른 매체의 검색 결과를 대조했다. 여러 보도가 서울시 설명에 근거한 만큼 회의록과 계획안의 세부 내용은 확인하지 못했다. 종합대책의 기간과 주요 수치는 별도로 공개된 서울시 자료와 언론 보도를 대조했다.</div><ul><li><a href="https://www.sisamagazine.co.kr/article/1000000001589">https://www.sisamagazine.co.kr/article/1000000001589</a></li><li><a href="https://www.seoul.go.kr/news/news_report.do?nttNo=469828&amp;srchCtgry=474">https://www.seoul.go.kr/news/news_report.do?nttNo=469828&amp;srchCtgry=474</a></li><li><a href="https://www.yna.co.kr/view/AKR20261108012200004">https://www.yna.co.kr/view/AKR20261108012200004</a></li><li><a href="https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm">https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm</a></li></ul><figure><img src="images/e642d1fa4b1c7435da7fe345948c1650fb1beb6ed8be1337a4ef9ccaeb087723.svg" alt="강남구 한파쉼터 유형별 평일 운영시간 · 2026~2027년 겨울철 평시 평일 · 시간/일"><figcaption>강남구 한파쉼터 유형별 평일 운영시간 · 2026~2027년 겨울철 평시 평일 · 시간/일 <ul><li><a href="https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm">https://www.gangnam.go.kr/etc/information/winterplan2026/index.htm</a></li></ul></figcaption></figure></details></div></section></div>
 </main>
-<script>const toggle = document.querySelector(".menu-toggle"); toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") === "false")));</script></body></html>
+<script>const toggle = document.querySelector(".menu-toggle"); toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") === "false")));</script><script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Service worker", error));
+}
+</script></body></html>
