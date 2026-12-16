@@ -201,4 +201,7 @@ $("png").onclick=run(async()=>{
     status("1080 × 1350 PNG를 저장하고 내려받았습니다.");
   }finally{target.remove();button.disabled=false;}
 });
-show();run(reload)();
+show();
+const main=document.querySelector("main");
+main.inert=true;
+run(reload)().finally(()=>{main.inert=false;});
