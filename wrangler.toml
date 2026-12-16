@@ -1,0 +1,20 @@
+name = "moondo-20261214-room-13"
+main = "worker.mjs"
+compatibility_date = "2026-12-16"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "daily.gltr-ous.us/*", zone_name = "gltr-ous.us" }]
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "daily-room13-cards"
+database_id = "2a56c2e3-d20e-487f-919f-47cc891ab2c7"
+
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "daily-room13-card-files"

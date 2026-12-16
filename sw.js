@@ -1,7 +1,9 @@
-const CACHE = "dongne-ilbo-v1";
+const CACHE = "dongne-ilbo-v2";
 const FILES = [
   "./",
   "./manifest.json",
+  "./install.html",
+  "./images/install-qr.png",
   "./culture.html",
   "./economy.html",
   "./index.html",
